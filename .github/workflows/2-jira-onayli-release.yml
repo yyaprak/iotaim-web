@@ -37,3 +37,13 @@ jobs:
               prerelease: false,
               generate_release_notes: true
             });
+
+  deploy-pages:
+    needs: [otomatik-release]
+    uses: ./.github/workflows/3-cloudflare-pages.yml
+    secrets: inherit
+
+  deploy-api:
+    needs: [otomatik-release]
+    uses: ./.github/workflows/4-api-vds-deploy.yml
+    secrets: inherit
