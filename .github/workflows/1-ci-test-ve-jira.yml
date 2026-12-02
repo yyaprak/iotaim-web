@@ -26,6 +26,19 @@ jobs:
           else
             echo "Statik HTML/CSS/JS projesi algılandı."
             test -f index.html || (echo "HATA: index.html bulunamadı!" && exit 1)
+            node --check assets/js/translations.js
+            node --check assets/js/main.js
+            node tests/smoke.mjs
+            python3 -c '
+          import xml.etree.ElementTree as ET, json, re, glob
+          if glob.glob("sitemap.xml"):
+              ET.parse("sitemap.xml")
+          for f in glob.glob("*.html") + glob.glob("en/*.html") + glob.glob("en/solutions/*.html") + glob.glob("cozumler/*.html"):
+              txt = open(f, encoding="utf-8").read()
+              for m in re.finditer(r"<script type=\"application/ld\+json\">(.*?)</script>", txt, re.S):
+                  json.loads(m.group(1))
+          print("Statik site doğrulaması başarılı.")
+          '
           fi
 
       - name: Commit Mesajından Jira Anahtarını Çıkar ve Discussion Aç
@@ -39,7 +52,7 @@ jobs:
         with:
           script: |
             const commitMsg = context.payload.head_commit?.message || "";
-            const projectKey = process.env.JIRA_PROJECT_KEY || "PROJ";
+            const projectKey = process.env.JIRA_PROJECT_KEY || "KAN";
             const regex = new RegExp(`(${projectKey}-\\d+)`, "i");
             const match = commitMsg.match(regex);
             const issueKey = match ? match[1].toUpperCase() : `${projectKey}-1`;
@@ -59,8 +72,13 @@ jobs:
             });
 
             const repoId = repoData.repository.id;
-            const categories = repoData.repository.discussionCategories.nodes;
+            const categories = repoData.repository.discussionCategories.nodes || [];
             const category = categories.find(c => c.name === "General") || categories[0];
+
+            if (!category) {
+              core.setFailed("GitHub Discussions özelliği repo ayarlarından etkinleştirilmemiş veya kategori bulunamadı.");
+              return;
+            }
 
             const title = `[${issueKey}] Değişiklik İncelemesi: ${commitMsg.split('\n')[0]}`;
             const body = `### Otomatik CI Testi Başarılı\n\n- **Jira Kartı:** ${issueKey}\n- **Commit:** ${context.sha.substring(0, 7)}\n- **Mesaj:** ${commitMsg}\n\nOnay vermek için Jira üzerinde **${issueKey}** kartını **Done** durumuna çekin.`;
@@ -79,9 +97,16 @@ jobs:
             });
 
             const discussionUrl = discRes.createDiscussion.discussion.url;
+
+            if (!process.env.JIRA_BASE_URL || !process.env.JIRA_USER_EMAIL || !process.env.JIRA_API_TOKEN) {
+              core.warning("JIRA_BASE_URL, JIRA_USER_EMAIL veya JIRA_API_TOKEN secret tanımlı olmadığı için Jira yorumu atlandı.");
+              return;
+            }
+
+            const baseUrl = process.env.JIRA_BASE_URL.replace(/\/+$/, "");
             const auth = Buffer.from(`${process.env.JIRA_USER_EMAIL}:${process.env.JIRA_API_TOKEN}`).toString('base64');
 
-            const jiraRes = await fetch(`${process.env.JIRA_BASE_URL}/rest/api/3/issue/${issueKey}/comment`, {
+            const jiraRes = await fetch(`${baseUrl}/rest/api/3/issue/${issueKey}/comment`, {
               method: 'POST',
               headers: {
                 'Authorization': `Basic ${auth}`,
@@ -106,5 +131,5 @@ jobs:
             });
 
             if (!jiraRes.ok) {
-              console.log("Jira yorum uyarısı:", jiraRes.status, await jiraRes.text());
+              core.warning(`Jira yorum uyarısı (${jiraRes.status}): ${await jiraRes.text()}`);
             }

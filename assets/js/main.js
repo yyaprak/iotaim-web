@@ -1,5 +1,6 @@
 (function () {
   const STORAGE_KEY = 'iotaim_lang';
+  const API_BASE_URL = window.IOTAIM_API_URL || 'https://api.iotaim.com';
   const translations = window.IOTAIM_TRANSLATIONS || {};
 
   function getNested(obj, path) {
@@ -44,24 +45,9 @@
   }
 
   function initLanguage() {
-    let saved = null;
-    try {
-      saved = localStorage.getItem(STORAGE_KEY);
-    } catch (_) {
-      saved = null;
-    }
-
     const isEnPath = window.location.pathname.startsWith('/en');
-    const browserLang = (navigator.language || 'tr').toLowerCase().startsWith('en') ? 'en' : 'tr';
-    const initialLang = isEnPath ? 'en' : saved && translations[saved] ? saved : browserLang;
-    applyLanguage(initialLang);
-
-    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const nextLang = btn.getAttribute('data-lang-btn');
-        if (nextLang) applyLanguage(nextLang);
-      });
-    });
+    const pageLang = document.documentElement.getAttribute('data-lang') || (isEnPath ? 'en' : 'tr');
+    applyLanguage(pageLang);
   }
 
   function initNavbar() {
@@ -119,15 +105,21 @@
     const feedback = document.getElementById('form-feedback');
     if (!form || !feedback) return;
 
-    form.addEventListener('submit', (event) => {
+    const submitBtn = form.querySelector('button[type="submit"]');
+
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const lang = document.documentElement.getAttribute('data-lang') || 'tr';
       const dict = translations[lang] || translations.tr;
 
       const name = form.elements.name.value.trim();
       const email = form.elements.email.value.trim();
+      const vertical = form.elements.vertical ? form.elements.vertical.value : 'custom';
       const message = form.elements.message.value.trim();
       const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      const turnstileField = form.querySelector('[name="cf-turnstile-response"]');
+      const turnstileToken = turnstileField ? turnstileField.value.trim() : '';
 
       feedback.classList.remove('is-success', 'is-error');
 
@@ -137,13 +129,62 @@
         return;
       }
 
-      feedback.textContent = dict.contact.formSuccess;
-      feedback.classList.add('is-success');
-      form.reset();
+      if (!turnstileToken) {
+        feedback.textContent = dict.contact.formErrorTurnstile;
+        feedback.classList.add('is-error');
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = dict.contact.formSending;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/contact`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            vertical,
+            message,
+            turnstile_token: turnstileToken
+          })
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        feedback.textContent = dict.contact.formSuccess;
+        feedback.classList.add('is-success');
+        form.reset();
+      } catch (_) {
+        feedback.textContent = dict.contact.formErrorSend;
+        feedback.classList.add('is-error');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = dict.contact.formSubmit;
+        }
+        if (window.turnstile && typeof window.turnstile.reset === 'function') {
+          window.turnstile.reset();
+        }
+      }
     });
   }
 
+  function loadFontsAsync() {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href =
+      'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=Outfit:wght@400;500;600;700&display=swap';
+    document.head.appendChild(link);
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    loadFontsAsync();
     initLanguage();
     initNavbar();
     initReveal();

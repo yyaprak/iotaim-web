@@ -1,0 +1,38 @@
+name: Deploy API to Oracle Cloud VDS (api.iotaim.com)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  deploy-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu İndir
+        uses: actions/checkout@v4
+
+      - name: VDS'e Backend & Caddy Dosyalarını Senkronize Et ve Başlat
+        env:
+          SSH_KEY: ${{ secrets.VDS_SSH_KEY }}
+          VDS_HOST: ${{ secrets.VDS_HOST }}
+          VDS_USER: ${{ secrets.VDS_USER }}
+          VDS_PORT: ${{ secrets.VDS_PORT || 22 }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          ssh -i ~/.ssh/deploy_key -p "$VDS_PORT" -o StrictHostKeyChecking=accept-new \
+            "$VDS_USER@$VDS_HOST" "mkdir -p /opt/iotaim-api/backend /opt/iotaim-api/deploy"
+
+          rsync -az --delete --exclude '.env' \
+            -e "ssh -i ~/.ssh/deploy_key -p $VDS_PORT -o StrictHostKeyChecking=accept-new" \
+            backend/ "$VDS_USER@$VDS_HOST:/opt/iotaim-api/backend/"
+
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/deploy_key -p $VDS_PORT -o StrictHostKeyChecking=accept-new" \
+            deploy/ "$VDS_USER@$VDS_HOST:/opt/iotaim-api/deploy/"
+
+          ssh -i ~/.ssh/deploy_key -p "$VDS_PORT" -o StrictHostKeyChecking=accept-new \
+            "$VDS_USER@$VDS_HOST" "cd /opt/iotaim-api/deploy && docker compose up -d --build"

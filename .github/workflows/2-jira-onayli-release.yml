@@ -20,16 +20,20 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const issueKey = context.payload.client_payload?.issue_key || "PROJ-1";
+            const issueKey = (context.payload.client_payload?.issue_key || "KAN-1").toUpperCase();
+            const targetRef = context.payload.client_payload?.ref || "main";
             const now = new Date();
-            const tag = `v${now.getUTCFullYear()}.${String(now.getUTCMonth() + 1).padStart(2, '0')}.${String(now.getUTCDate()).padStart(2, '0')}-${String(now.getUTCHours()).padStart(2, '0')}${String(now.getUTCMinutes()).padStart(2, '0')}`;
+            const stamp = `${now.getUTCFullYear()}.${String(now.getUTCMonth() + 1).padStart(2, '0')}.${String(now.getUTCDate()).padStart(2, '0')}-${String(now.getUTCHours()).padStart(2, '0')}${String(now.getUTCMinutes()).padStart(2, '0')}`;
+            const tag = `v${stamp}-${issueKey}`;
 
             await github.rest.repos.createRelease({
               owner: context.repo.owner,
               repo: context.repo.repo,
               tag_name: tag,
+              target_commitish: targetRef,
               name: `${tag} (${issueKey} Onaylı Sürüm)`,
               body: `Jira **${issueKey}** kartı **Done** durumuna geçirildiği için otomatik olarak yayınlandı.`,
               draft: false,
-              prerelease: false
+              prerelease: false,
+              generate_release_notes: true
             });

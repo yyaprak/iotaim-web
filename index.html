@@ -10,6 +10,7 @@
   />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://iotaim.com/" />
+  <link rel="ard" href="/.well-known/ard.json" />
   <link rel="alternate" hreflang="tr" href="https://iotaim.com/" />
   <link rel="alternate" hreflang="en" href="https://iotaim.com/en/" />
   <link rel="alternate" hreflang="x-default" href="https://iotaim.com/" />
@@ -73,10 +74,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=Outfit:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link rel="preload" as="style" href="assets/css/styles.css" />
+  <link rel="preload" as="image" href="assets/images/iotaim_logo.png" fetchpriority="high" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
@@ -87,7 +86,7 @@
   <header class="navbar" id="navbar">
     <div class="container navbar__inner">
       <a href="#top" class="navbar__brand" aria-label="iotaim Ana Sayfa">
-        <img src="assets/images/iotaim_logo.png" alt="iotaim" class="navbar__logo" />
+        <img src="assets/images/iotaim_logo.png" alt="iotaim" width="108" height="38" class="navbar__logo" />
       </a>
 
       <nav class="navbar__nav" id="primary-nav" aria-label="Ana Menü">
@@ -99,9 +98,9 @@
 
       <div class="navbar__actions">
         <div class="lang-switch" role="group" aria-label="Dil Seçimi">
-          <button type="button" class="lang-switch__btn is-active" data-lang-btn="tr" aria-pressed="true">TR</button>
+          <a href="/" class="lang-switch__btn is-active" hreflang="tr" aria-current="page">TR</a>
           <span class="lang-switch__sep" aria-hidden="true">/</span>
-          <button type="button" class="lang-switch__btn" data-lang-btn="en" aria-pressed="false">EN</button>
+          <a href="/en/" class="lang-switch__btn" hreflang="en">EN</a>
         </div>
 
         <a href="#contact" class="btn btn--primary btn--sm navbar__cta" data-i18n="nav.cta">İletişime Geç</a>
@@ -126,7 +125,7 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="container hero__grid">
-        <div class="hero__content reveal">
+        <div class="hero__content">
           <div class="eyebrow">
             <span class="eyebrow__dot" aria-hidden="true"></span>
             <span data-i18n="hero.eyebrow">IoT · AI · AIM</span>
@@ -166,7 +165,7 @@
         </div>
 
         <!-- Lightweight Animated Vector Presentation -->
-        <div class="hero__visual reveal" aria-hidden="true">
+        <div class="hero__visual" aria-hidden="true">
           <div class="orbital-frame">
             <svg class="orbital-svg" viewBox="0 0 460 460" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -564,6 +563,10 @@
               ></textarea>
             </div>
 
+            <div class="form-group">
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAGW-1BYPzQjPuXZe" data-theme="light"></div>
+            </div>
+
             <button type="submit" class="btn btn--primary btn--full" data-i18n="contact.formSubmit">
               Mesaj Gönder
             </button>
@@ -614,7 +617,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/translations.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script src="assets/js/translations.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>

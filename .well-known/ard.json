@@ -1,0 +1,34 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:iotaim.com:catalog:solutions",
+      "displayName": "iotaim Smart IoT & AI Solutions",
+      "type": "application/ai-catalog+json",
+      "data": {
+        "name": "iotaim",
+        "url": "https://iotaim.com/",
+        "documentation": "https://iotaim.com/llms.txt",
+        "sitemap": "https://iotaim.com/sitemap.xml",
+        "contact": "mailto:info@iotaim.com",
+        "verticals": [
+          "Endüstriyel ve Altyapı Çözümleri (Otomasyon, Metering, SCADA)",
+          "Akıllı Tarım ve Hayvancılık Çözümleri",
+          "Akıllı Ev Sistemleri",
+          "Akıllı Araç Çözümleri"
+        ]
+      },
+      "representativeQueries": [
+        "What smart IoT and AI solutions does iotaim offer?",
+        "Does iotaim provide smart SCADA and metering systems?",
+        "How can I contact iotaim for an IoT project?"
+      ],
+      "capabilities": [
+        "IoT",
+        "AI",
+        "SCADA",
+        "SmartAgriculture",
+        "Telemetry"
+      ]
+    }
+  ]
+}

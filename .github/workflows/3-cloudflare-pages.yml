@@ -1,0 +1,30 @@
+name: Cloudflare Pages Deploy (iotaim.com)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu İndir
+        uses: actions/checkout@v4
+
+      - name: Temiz Statik Yayın Paketini Hazırla
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp index.html 404.html robots.txt sitemap.xml llms.txt _headers _redirects _site/
+          cp -r en cozumler assets .well-known _site/
+
+      - name: Cloudflare Pages'e Yayınla (Wrangler CLI)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy _site --project-name=iotaim-web --branch=main

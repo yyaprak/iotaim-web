@@ -114,7 +114,10 @@ window.IOTAIM_TRANSLATIONS = {
       formMessageLabel: 'Mesajınız',
       formMessagePlaceholder: 'Projeniz veya ihtiyacınız hakkında kısaca bilgi verin...',
       formSubmit: 'Mesaj Gönder',
+      formSending: 'Gönderiliyor...',
       formErrorRequired: 'Lütfen tüm zorunlu alanları geçerli bilgilerle doldurun.',
+      formErrorTurnstile: 'Lütfen bot doğrulamasını tamamlayın.',
+      formErrorSend: 'Mesaj gönderilemedi. Lütfen daha sonra tekrar deneyin veya info@iotaim.com adresine yazın.',
       formSuccess: 'Mesajınız alındı. Ekibimiz en kısa sürede sizinle iletişime geçecektir.'
     },
     footer: {
@@ -236,7 +239,10 @@ window.IOTAIM_TRANSLATIONS = {
       formMessageLabel: 'Message',
       formMessagePlaceholder: 'Tell us briefly about your project or requirements...',
       formSubmit: 'Send Message',
+      formSending: 'Sending...',
       formErrorRequired: 'Please complete all required fields with valid information.',
+      formErrorTurnstile: 'Please complete the bot verification check.',
+      formErrorSend: 'Could not send message. Please try again later or email info@iotaim.com.',
       formSuccess: 'Thank you! Your message has been received and our team will reach out shortly.'
     },
     footer: {

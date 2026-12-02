@@ -3,17 +3,19 @@
 > Güvenli uçtan uca haberleşme ve yapay zeka destekli akıllı IoT sistem çözümleri.
 
 ## Sayfalar
-- Ana Sayfa (TR): https://iotaim.com/
-- English Homepage (EN): https://iotaim.com/en/
-- Endüstriyel ve Altyapı Çözümleri (Otomasyon, Metering, SCADA): https://iotaim.com/cozumler/endustriyel-scada-otomasyon.html
-- Akıllı Tarım ve Hayvancılık Çözümleri: https://iotaim.com/cozumler/akilli-tarim-hayvancilik.html
-- Akıllı Ev Sistemleri: https://iotaim.com/cozumler/akilli-ev-sistemleri.html
-- Akıllı Araç Çözümleri: https://iotaim.com/cozumler/akilli-arac-telemetri.html
+- [iotaim Ana Sayfa (TR)](https://iotaim.com/): Zamanınızı özgürleştiren akıllı IoT ve yapay zeka sistem çözümleri.
+- [iotaim Homepage (EN)](https://iotaim.com/en/): Smart IoT and AI system solutions that free your time.
+- [Endüstriyel ve Altyapı Çözümleri](https://iotaim.com/cozumler/endustriyel-scada-otomasyon.html): Akıllı Otomasyon, Akıllı Metering (OSOS) ve Akıllı SCADA sistemleri.
+- [Akıllı Tarım ve Hayvancılık Çözümleri](https://iotaim.com/cozumler/akilli-tarim-hayvancilik.html): Toprak, iklim, sulama otomasyonu, sera izleme ve sürü telemetrisi.
+- [Akıllı Ev Sistemleri](https://iotaim.com/cozumler/akilli-ev-sistemleri.html): Konfor, enerji tasarrufu ve şifreli uzaktan kontrol.
+- [Akıllı Araç Çözümleri](https://iotaim.com/cozumler/akilli-arac-telemetri.html): Araç içi telemetri, uzaktan izleme ve sürüş güvenliği.
 
-## Teknoloji Omurgası
-- **Güvenli Uçtan Uca Haberleşme:** Cihazdan buluta kadar tüm veri akışını şifreli, kesintisiz ve yüksek güvenlik standartlarıyla koruyan iletişim altyapısı.
-- **Her Boyutta Veri Transferi:** En küçük sensör telemetri paketlerinden yüksek hacimli anlık veri ve görüntü akışlarına kadar her ölçekte veriyi kayıpsız aktaran esnek mimari.
+- [Smart Vehicle Solutions (EN)](https://iotaim.com/en/solutions/smart-vehicle-telemetry.html): In-vehicle telemetry, remote monitoring, and driving safety.
+- [Industrial & Infrastructure Solutions (EN)](https://iotaim.com/en/solutions/industrial-scada-automation.html): Smart Automation, Metering, and Smart SCADA systems.
+- [Smart Agriculture & Livestock (EN)](https://iotaim.com/en/solutions/smart-agriculture-livestock.html): Irrigation automation, greenhouse monitoring, and herd telemetry.
+- [Smart Home Systems (EN)](https://iotaim.com/en/solutions/smart-home-systems.html): Comfort, energy efficiency, and encrypted remote control.
 
-## İletişim
-- Web: https://iotaim.com
-- E-posta: info@iotaim.com
+## Kaynaklar
+- [Site Haritası (Sitemap)](https://iotaim.com/sitemap.xml): Tüm indekslenebilir sayfalar.
+- [API Sağlık Kontrolü](https://api.iotaim.com/health): iotaim API servis durumu.
+- [İletişim (E-posta)](mailto:info@iotaim.com): Kurumsal iletişim adresi.

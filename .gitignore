@@ -1,10 +1,22 @@
 # Environment & secrets
 .env
 .env.*
+backend/.env
+backend/.env.*
 !.env.example
+!backend/.env.example
+*.key
+*.pem
+oracle_vds/
+
+# Build / staging / Python cache
+_site/
+__pycache__/
+*.pyc
 
 # Internal / confidential notes
 logo/logo_detay.md
+PROJE_DURUMU.md
 
 # OS / editor junk
 .DS_Store
