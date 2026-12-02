@@ -16,10 +16,16 @@ jobs:
           SSH_KEY: ${{ secrets.VDS_SSH_KEY }}
           VDS_HOST: ${{ secrets.VDS_HOST }}
           VDS_USER: ${{ secrets.VDS_USER }}
-          VDS_PORT: ${{ secrets.VDS_PORT || 22 }}
+          VDS_PORT: ${{ secrets.VDS_PORT }}
         run: |
+          VDS_PORT="${VDS_PORT:-22}"
+          if [ -z "$VDS_HOST" ] || [ -z "$VDS_USER" ] || [ -z "$SSH_KEY" ]; then
+            echo "HATA: VDS_HOST, VDS_USER veya VDS_SSH_KEY secret eksik!"
+            exit 1
+          fi
+
           mkdir -p ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
 
           ssh -i ~/.ssh/deploy_key -p "$VDS_PORT" -o StrictHostKeyChecking=accept-new \
@@ -34,4 +40,4 @@ jobs:
             deploy/ "$VDS_USER@$VDS_HOST:/opt/iotaim-api/deploy/"
 
           ssh -i ~/.ssh/deploy_key -p "$VDS_PORT" -o StrictHostKeyChecking=accept-new \
-            "$VDS_USER@$VDS_HOST" "cd /opt/iotaim-api/deploy && docker compose up -d --build"
+            "$VDS_USER@$VDS_HOST" "cd /opt/iotaim-api/deploy && sudo docker compose up -d --build"
