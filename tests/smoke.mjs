@@ -98,6 +98,7 @@ for (const rel of htmlFiles) {
     }
     const clean = raw.split('#')[0].split('?')[0];
     if (!clean) continue;
+    assert(!clean.endsWith('index.html'), `Avoid explicit index.html in "${raw}" (${rel})`);
     const resolved = clean.startsWith('/')
       ? path.join(ROOT, clean.slice(1))
       : path.resolve(pageDir, clean);
