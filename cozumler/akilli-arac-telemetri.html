@@ -26,10 +26,35 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "Akıllı Araç Çözümleri",
-    "provider": { "@type": "Organization", "name": "iotaim", "url": "https://iotaim.com/" },
-    "description": "Araç içi telemetri, uzaktan izleme ve sürüş güvenliğini artıran akıllı bağlantı sistemleri."
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "Akıllı Araç Çözümleri",
+        "provider": { "@type": "Organization", "name": "iotaim", "url": "https://iotaim.com/" },
+        "description": "Araç içi telemetri, uzaktan izleme ve sürüş güvenliğini artıran akıllı bağlantı sistemleri."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Araç içi telemetri hangi verileri toplayabilir?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Konum, hız, yakıt/enerji tüketimi, motor arıza kodları (OBD-II/CAN-Bus), sıcaklık ve sürücü davranış verilerini uçtan uca şifreli olarak iletir."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Bağlantı kesilen bölgelerde veri kaybı olur mu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hayır. Araç içi ünite verileri yerel bellekte tamponlar ve bağlantı geri geldiğinde bulutla otomatik olarak yeniden senkronize eder."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -38,14 +63,14 @@
 
   <header class="navbar">
     <div class="container navbar__inner">
-      <a href="../index.html" class="navbar__brand" aria-label="iotaim Ana Sayfa">
+      <a href="/" class="navbar__brand" aria-label="iotaim Ana Sayfa">
         <img src="../assets/images/iotaim_logo.png" alt="iotaim" class="navbar__logo" />
       </a>
       <nav class="navbar__nav" aria-label="Ana Menü">
-        <a href="../index.html#about" class="navbar__link">Hakkımızda</a>
-        <a href="../index.html#technology" class="navbar__link">Teknolojimiz</a>
-        <a href="../index.html#solutions" class="navbar__link">Çözümlerimiz</a>
-        <a href="../index.html#contact" class="navbar__link">İletişim</a>
+        <a href="/#about" class="navbar__link">Hakkımızda</a>
+        <a href="/#technology" class="navbar__link">Teknolojimiz</a>
+        <a href="/#solutions" class="navbar__link">Çözümlerimiz</a>
+        <a href="/#contact" class="navbar__link">İletişim</a>
       </nav>
       <div class="navbar__actions">
         <div class="lang-switch" role="group" aria-label="Dil Seçimi">
@@ -53,7 +78,7 @@
           <span class="lang-switch__sep" aria-hidden="true">/</span>
           <a href="/en/solutions/smart-vehicle-telemetry.html" class="lang-switch__btn" hreflang="en">EN</a>
         </div>
-        <a href="../index.html#contact" class="btn btn--primary btn--sm">İletişime Geç</a>
+        <a href="/#contact" class="btn btn--primary btn--sm">İletişime Geç</a>
       </div>
     </div>
   </header>
@@ -62,9 +87,9 @@
     <section class="subhero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Sayfa Yolu">
-          <a href="../index.html">Ana Sayfa</a>
+          <a href="/">Ana Sayfa</a>
           <span>/</span>
-          <a href="../index.html#solutions">Çözümlerimiz</a>
+          <a href="/#solutions">Çözümlerimiz</a>
           <span>/</span>
           <span>Akıllı Araç Çözümleri</span>
         </nav>
@@ -77,8 +102,8 @@
         </p>
 
         <div class="hero__actions">
-          <a href="../index.html#contact" class="btn btn--primary">Çözüm Ortağı Olun</a>
-          <a href="../index.html#solutions" class="btn btn--secondary">Tüm Çözümlere Dön</a>
+          <a href="/#contact" class="btn btn--primary">Çözüm Ortağı Olun</a>
+          <a href="/#solutions" class="btn btn--secondary">Tüm Çözümlere Dön</a>
         </div>
       </div>
     </section>
@@ -107,6 +132,32 @@
         </div>
       </div>
     </section>
+
+    <section class="section section--tinted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Sıkça Sorulan Sorular</span>
+          <h2 class="section-title">Akıllı Araç ve Telemetri Hakkında</h2>
+          <p class="section-desc">
+            Ticari filolar, lojistik araçları, karavanlar ve özel mobilite projeleri için uçtan uca şifreli araç bağlantısı.
+          </p>
+        </div>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>Araç içi telemetri hangi verileri toplayabilir?</h3>
+            <p>Konum (GNSS), hız, yakıt/batarya tüketimi, CAN-Bus/OBD-II arıza kodları, soğuk zincir sıcaklık sensörleri ve sürüş güvenliği verilerini gerçek zamanlı aktarır.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Bağlantı kesilen bölgelerde veri kaybı olur mu?</h3>
+            <p>Hayır. Cihaz içi tamponlama ve otomatik yeniden senkronizasyon mimarisi sayesinde kapsama dışı bölgelerdeki tüm kayıtlar bağlantı sağlandığında eksiksiz iletilir.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Kestirimci bakım uyarıları nasıl çalışır?</h3>
+            <p>Yapay zeka destekli analiz motorumuz sensör trendlerindeki anomalileri erkenden tespit ederek arıza oluşmadan önce web ve mobil panelden bildirim gönderir.</p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -116,9 +167,9 @@
         <p class="footer__copy">© 2026 iotaim. Tüm hakları saklıdır.</p>
       </div>
       <div class="footer__links">
-        <a href="../index.html">Ana Sayfa</a>
-        <a href="../index.html#solutions">Çözümlerimiz</a>
-        <a href="../index.html#contact">İletişim</a>
+        <a href="/">Ana Sayfa</a>
+        <a href="/#solutions">Çözümlerimiz</a>
+        <a href="/#contact">İletişim</a>
       </div>
     </div>
   </footer>
