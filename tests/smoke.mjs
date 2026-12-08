@@ -27,6 +27,7 @@ const requiredFiles = [
   'assets/js/main.js',
   'assets/js/translations.js',
   'assets/images/iotaim_logo.png',
+  'assets/images/iotaim_logo.webp',
   '_headers',
   '_redirects',
   'robots.txt',
