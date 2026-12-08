@@ -99,12 +99,14 @@ for (const rel of htmlFiles) {
     }
     const clean = raw.split('#')[0].split('?')[0];
     if (!clean) continue;
-    assert(!clean.endsWith('index.html'), `Avoid explicit index.html in "${raw}" (${rel})`);
+    assert(!clean.endsWith('.html'), `Avoid explicit .html in "${raw}" (${rel})`);
     const resolved = clean.startsWith('/')
       ? path.join(ROOT, clean.slice(1))
       : path.resolve(pageDir, clean);
     const exists =
-      fs.existsSync(resolved) || fs.existsSync(path.join(resolved, 'index.html'));
+      fs.existsSync(resolved) ||
+      fs.existsSync(`${resolved}.html`) ||
+      fs.existsSync(path.join(resolved, 'index.html'));
     assert(exists, `Broken internal link "${raw}" in ${rel}`);
   }
 }
